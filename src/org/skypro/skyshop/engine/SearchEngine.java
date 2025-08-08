@@ -1,4 +1,5 @@
 package org.skypro.skyshop.engine;
+import org.skypro.skyshop.exceptions.BestResultNotFoundException;
 import org.skypro.skyshop.interfaces.Searchable;
 
 public class SearchEngine{
@@ -35,6 +36,33 @@ public class SearchEngine{
                 this.searchables[currentLength] = sAdd;
             }
             currentLength += 1;
+        }
+    }
+    public Searchable mostRelevant(String search) throws BestResultNotFoundException{
+        int maxId = -1;
+        int maxNum = 0;
+        int num = 0;
+        int ind = 0;
+        for (int i =0; i<currentLength;i++){
+            ind = 0;
+            num = 0;
+            String str = searchables[i].searchTerm();
+            int currentind = str.indexOf(search,ind);
+            while (currentind!=-1){
+                num++;
+                ind = currentind+search.length();
+                currentind = str.indexOf(search,ind);
+            }
+            if(num>maxNum){
+                maxNum = num;
+                maxId = i;
+            }
+        }
+        if(maxId!=-1) {
+            return searchables[maxId];
+        }
+        else{
+            throw new BestResultNotFoundException();
         }
     }
 }

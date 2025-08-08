@@ -8,7 +8,22 @@ public class DiscountedProduct extends Product {
 
     public DiscountedProduct(String name, int basicPrice, int discountInIntPrecentages) {
         super(name);
-        this.basicPrice = basicPrice;
+        if(basicPrice>0) {
+            this.basicPrice = basicPrice;
+        }else{
+            throw new IllegalArgumentException(basicPrice+" price can not be 0 or lower");
+        }
+        if((discountInIntPrecentages<=100)&(discountInIntPrecentages>=0)){
+            this.discountInIntPrecentages=discountInIntPrecentages;
+        }
+        else{
+            if(discountInIntPrecentages>100){
+                throw new IllegalArgumentException(discountInIntPrecentages+" Discount is higher than 100");
+            }
+            else{
+                throw new IllegalArgumentException(discountInIntPrecentages+" Discount is lower than 0");
+            }
+        }
     }
 
     public int getDiscountInIntPrecentages() {
